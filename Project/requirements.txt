@@ -1,0 +1,19 @@
+numpy
+pandas
+scikit-learn
+xgboost>=2.1
+opensmile>=2.5
+silero-vad>=5.1
+soundfile
+librosa
+torch==2.8.*   # newer versions refuse to load the Stanza models
+stanza>=1.10
+nltk
+matplotlib
+pyyaml
+joblib
+pytest
+jupyterlab
+ipykernel
+ipywidgets
+openpyxl

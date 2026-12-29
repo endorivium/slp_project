@@ -1,0 +1,66 @@
+# The dataset itself is found through the environment variable PARLO_ROOT.
+# Relative paths are relative to this file. cache/ and results/ contain
+# participant data and are git-ignored.
+cache_dir: cache
+results_dir: results
+seed: 67
+#  seeds used: (1) 42, (2) 123, (3) 2021, (4) 2022, (5) 2023,
+
+data:
+  # sub-folder of PARLO_ROOT -> class label (order = order in the confusion matrix)
+  classes: {HC: HC, MCI: MCI, AD: AD}
+  audio_ext: .wav
+  # Excel file with the transcripts, relative to this file; null = read .cha files
+  # transcripts.xlsx only covers pictdesc and aninam, the .cha files cover all tasks
+  transcripts_excel: null
+  # target = class, !PAR = words of the participant, !UD = Universal Dependencies.
+  # file, participant, task: null = recognised automatically. Without patient numbers the
+  # rows are matched with the .cha files in PARLO_ROOT.
+  excel_columns: {file: null, participant: null, task: null, text: "!PAR", ud: "!UD", target: target}
+  transcript_ext: [.cha, .char]
+  encoding: utf-8-sig
+  # File names: PatientNR_TASK, e.g. 887_pictdes.wav. Accepted task names (also in the
+  # Excel file), in lower case without spaces and "_"; everything else is ignored.
+  tasks:
+    pictdesc: [pictdes, pictdesc, picturedescription]
+    aninam: [animal, animals, animalnaming]
+    pictre: [pictrecall, picturerecall]
+    store: [recall, storyrecall]
+
+text:
+  # Speaker code of the participant (CHAT: usually *PAR:, examiner *INV:). Only this
+  # speaker is kept, so that the model cannot learn from the examiner. Verify with check() in notebook 1!
+  subject_speaker: [PAR, B]
+  # true: "(...)" and "(4)" become the word "pausemarker"; false: they are removed
+  keep_pauses: false
+  min_df: 2
+  max_features: 3000   # per n-gram block
+
+audio:
+  # Result of audio_pipeline.ipynb. null = segment again in notebook 1 with the next three settings
+  segments_csv: ~/parlo_results/egemaps_segments.csv
+  sampling_rate: 16000
+  min_segment_s: 3     # VADChunker collects speech until a chunk has this length
+  max_segment_s: 10
+  drop_shortest: 0  # Oiza-Zapata: remove the shortest 10 % of the segments
+
+cv:
+  folds: 5
+  inner_folds: 3
+  # Optional CSV (participant,fold), e.g. exported from parlo-loader's corpus.kfold().
+  folds_file: null
+
+xgboost:
+  fixed: {subsample: 0.8, tree_method: hist}
+  # Used if TUNE = False in notebook 2
+  default: {max_depth: 3, n_estimators: 200, learning_rate: 0.1, colsample_bytree: 0.5}
+  # Inner grid search (training participants only)
+  grid:
+    max_depth: [2, 4]
+    n_estimators: [100, 300]
+    learning_rate: [0.05]
+    colsample_bytree: [0.3]
+
+shap:
+  # shap_granular: best k per modality; shap_full: best (speech + text) of the fused model
+  top_k: {speech: 32, text: 200}
