@@ -1,0 +1,146 @@
+modality,task,text_variant,classes,n_features,tuned,subsample,tree_method,colsample_bytree,learning_rate,max_depth,n_estimators,fold
+speech,all,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,0
+text,all,base,HC vs. MCI vs. AD,8301,True,0.8,hist,0.3,0.05,2,100,0
+text,all,lem,HC vs. MCI vs. AD,7903,True,0.8,hist,0.3,0.05,4,300,0
+text,all,stop,HC vs. MCI vs. AD,6891,True,0.8,hist,0.3,0.05,4,100,0
+text,all,lem_stop,HC vs. MCI vs. AD,6715,True,0.8,hist,0.3,0.05,2,300,0
+speech,pictdesc,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,0
+text,pictdesc,base,HC vs. MCI vs. AD,5656,True,0.8,hist,0.3,0.05,4,300,0
+speech,aninam,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,4,300,0
+text,aninam,base,HC vs. MCI vs. AD,4542,True,0.8,hist,0.3,0.05,2,300,0
+speech,pictre,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,0
+text,pictre,base,HC vs. MCI vs. AD,5340,True,0.8,hist,0.3,0.05,2,100,0
+speech,store,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,300,0
+text,store,base,HC vs. MCI vs. AD,5011,True,0.8,hist,0.3,0.05,4,300,0
+speech,all,,HC vs. MCI+AD,88,True,0.8,hist,0.3,0.05,2,100,0
+text,all,base,HC vs. MCI+AD,8301,True,0.8,hist,0.3,0.05,2,100,0
+speech,all,,MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,0
+text,all,base,MCI vs. AD,6843,True,0.8,hist,0.3,0.05,4,100,0
+speech,all,,MCI vs. HC+AD,88,True,0.8,hist,0.3,0.05,4,100,0
+text,all,base,MCI vs. HC+AD,8301,True,0.8,hist,0.3,0.05,4,300,0
+speech,all,,HC vs. AD,88,True,0.8,hist,0.3,0.05,2,100,0
+text,all,base,HC vs. AD,7974,True,0.8,hist,0.3,0.05,2,100,0
+text,pictdesc,lem_stop,HC vs. MCI vs. AD,4274,True,0.8,hist,0.3,0.05,4,100,0
+text,aninam,lem_stop,HC vs. MCI vs. AD,3574,True,0.8,hist,0.3,0.05,2,100,0
+text,pictre,lem_stop,HC vs. MCI vs. AD,3852,True,0.8,hist,0.3,0.05,2,100,0
+text,store,lem_stop,HC vs. MCI vs. AD,3115,True,0.8,hist,0.3,0.05,2,100,0
+text,all,lem_stop,HC vs. MCI+AD,6715,True,0.8,hist,0.3,0.05,2,100,0
+text,all,lem_stop,MCI vs. AD,5208,True,0.8,hist,0.3,0.05,2,100,0
+text,all,lem_stop,MCI vs. HC+AD,6715,True,0.8,hist,0.3,0.05,2,300,0
+text,all,lem_stop,HC vs. AD,5919,True,0.8,hist,0.3,0.05,2,100,0
+speech,all,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,4,100,1
+text,all,base,HC vs. MCI vs. AD,8298,True,0.8,hist,0.3,0.05,4,300,1
+text,all,lem,HC vs. MCI vs. AD,7928,True,0.8,hist,0.3,0.05,4,300,1
+text,all,stop,HC vs. MCI vs. AD,6839,True,0.8,hist,0.3,0.05,2,100,1
+text,all,lem_stop,HC vs. MCI vs. AD,6703,True,0.8,hist,0.3,0.05,2,300,1
+speech,pictdesc,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,4,100,1
+text,pictdesc,base,HC vs. MCI vs. AD,5647,True,0.8,hist,0.3,0.05,4,300,1
+speech,aninam,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,1
+text,aninam,base,HC vs. MCI vs. AD,4387,True,0.8,hist,0.3,0.05,2,100,1
+speech,pictre,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,1
+text,pictre,base,HC vs. MCI vs. AD,5395,True,0.8,hist,0.3,0.05,2,100,1
+speech,store,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,4,300,1
+text,store,base,HC vs. MCI vs. AD,5021,True,0.8,hist,0.3,0.05,2,100,1
+speech,all,,HC vs. MCI+AD,88,True,0.8,hist,0.3,0.05,2,100,1
+text,all,base,HC vs. MCI+AD,8298,True,0.8,hist,0.3,0.05,2,300,1
+speech,all,,MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,300,1
+text,all,base,MCI vs. AD,6780,True,0.8,hist,0.3,0.05,2,300,1
+speech,all,,MCI vs. HC+AD,88,True,0.8,hist,0.3,0.05,2,100,1
+text,all,base,MCI vs. HC+AD,8298,True,0.8,hist,0.3,0.05,4,100,1
+speech,all,,HC vs. AD,88,True,0.8,hist,0.3,0.05,2,300,1
+text,all,base,HC vs. AD,7980,True,0.8,hist,0.3,0.05,4,300,1
+speech,all,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,2
+text,all,base,HC vs. MCI vs. AD,8290,True,0.8,hist,0.3,0.05,2,300,2
+text,all,lem,HC vs. MCI vs. AD,7891,True,0.8,hist,0.3,0.05,2,300,2
+text,all,stop,HC vs. MCI vs. AD,6855,True,0.8,hist,0.3,0.05,2,300,2
+text,all,lem_stop,HC vs. MCI vs. AD,6689,True,0.8,hist,0.3,0.05,4,300,2
+speech,pictdesc,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,4,100,2
+text,pictdesc,base,HC vs. MCI vs. AD,5686,True,0.8,hist,0.3,0.05,2,100,2
+speech,aninam,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,2
+text,aninam,base,HC vs. MCI vs. AD,4348,True,0.8,hist,0.3,0.05,4,300,2
+speech,pictre,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,4,100,2
+text,pictre,base,HC vs. MCI vs. AD,5272,True,0.8,hist,0.3,0.05,4,100,2
+speech,store,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,300,2
+text,store,base,HC vs. MCI vs. AD,5023,True,0.8,hist,0.3,0.05,2,300,2
+speech,all,,HC vs. MCI+AD,88,True,0.8,hist,0.3,0.05,2,100,2
+text,all,base,HC vs. MCI+AD,8290,True,0.8,hist,0.3,0.05,4,100,2
+speech,all,,MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,300,2
+text,all,base,MCI vs. AD,6887,True,0.8,hist,0.3,0.05,2,300,2
+speech,all,,MCI vs. HC+AD,88,True,0.8,hist,0.3,0.05,2,100,2
+text,all,base,MCI vs. HC+AD,8290,True,0.8,hist,0.3,0.05,4,300,2
+speech,all,,HC vs. AD,88,True,0.8,hist,0.3,0.05,2,100,2
+text,all,base,HC vs. AD,7971,True,0.8,hist,0.3,0.05,2,300,2
+speech,all,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,300,3
+text,all,base,HC vs. MCI vs. AD,8255,True,0.8,hist,0.3,0.05,4,300,3
+text,all,lem,HC vs. MCI vs. AD,7888,True,0.8,hist,0.3,0.05,4,300,3
+text,all,stop,HC vs. MCI vs. AD,6834,True,0.8,hist,0.3,0.05,4,100,3
+text,all,lem_stop,HC vs. MCI vs. AD,6681,True,0.8,hist,0.3,0.05,4,100,3
+speech,pictdesc,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,4,300,3
+text,pictdesc,base,HC vs. MCI vs. AD,5712,True,0.8,hist,0.3,0.05,4,100,3
+speech,aninam,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,300,3
+text,aninam,base,HC vs. MCI vs. AD,4409,True,0.8,hist,0.3,0.05,4,100,3
+speech,pictre,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,4,300,3
+text,pictre,base,HC vs. MCI vs. AD,5266,True,0.8,hist,0.3,0.05,2,300,3
+speech,store,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,4,100,3
+text,store,base,HC vs. MCI vs. AD,4930,True,0.8,hist,0.3,0.05,2,100,3
+speech,all,,HC vs. MCI+AD,88,True,0.8,hist,0.3,0.05,2,100,3
+text,all,base,HC vs. MCI+AD,8255,True,0.8,hist,0.3,0.05,2,300,3
+speech,all,,MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,3
+text,all,base,MCI vs. AD,6850,True,0.8,hist,0.3,0.05,2,100,3
+speech,all,,MCI vs. HC+AD,88,True,0.8,hist,0.3,0.05,2,100,3
+text,all,base,MCI vs. HC+AD,8255,True,0.8,hist,0.3,0.05,4,100,3
+speech,all,,HC vs. AD,88,True,0.8,hist,0.3,0.05,4,100,3
+text,all,base,HC vs. AD,7959,True,0.8,hist,0.3,0.05,2,300,3
+speech,all,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,300,4
+text,all,base,HC vs. MCI vs. AD,8263,True,0.8,hist,0.3,0.05,2,300,4
+text,all,lem,HC vs. MCI vs. AD,7878,True,0.8,hist,0.3,0.05,4,300,4
+text,all,stop,HC vs. MCI vs. AD,6855,True,0.8,hist,0.3,0.05,4,300,4
+text,all,lem_stop,HC vs. MCI vs. AD,6717,True,0.8,hist,0.3,0.05,4,100,4
+speech,pictdesc,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,4
+text,pictdesc,base,HC vs. MCI vs. AD,5706,True,0.8,hist,0.3,0.05,4,300,4
+speech,aninam,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,4
+text,aninam,base,HC vs. MCI vs. AD,4520,True,0.8,hist,0.3,0.05,4,100,4
+speech,pictre,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,4
+text,pictre,base,HC vs. MCI vs. AD,5321,True,0.8,hist,0.3,0.05,2,100,4
+speech,store,,HC vs. MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,4
+text,store,base,HC vs. MCI vs. AD,4946,True,0.8,hist,0.3,0.05,2,100,4
+speech,all,,HC vs. MCI+AD,88,True,0.8,hist,0.3,0.05,4,100,4
+text,all,base,HC vs. MCI+AD,8263,True,0.8,hist,0.3,0.05,2,100,4
+speech,all,,MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,4
+text,all,base,MCI vs. AD,6807,True,0.8,hist,0.3,0.05,4,300,4
+speech,all,,MCI vs. HC+AD,88,True,0.8,hist,0.3,0.05,2,100,4
+text,all,base,MCI vs. HC+AD,8263,True,0.8,hist,0.3,0.05,2,100,4
+speech,all,,HC vs. AD,88,True,0.8,hist,0.3,0.05,4,300,4
+text,all,base,HC vs. AD,7969,True,0.8,hist,0.3,0.05,2,100,4
+speech,pictdesc,,HC vs. MCI+AD,88,True,0.8,hist,0.3,0.05,2,300,4
+text,pictdesc,base,HC vs. MCI+AD,5706,True,0.8,hist,0.3,0.05,2,100,4
+speech,aninam,,HC vs. MCI+AD,88,True,0.8,hist,0.3,0.05,2,100,4
+text,aninam,base,HC vs. MCI+AD,4520,True,0.8,hist,0.3,0.05,4,100,4
+speech,pictre,,HC vs. MCI+AD,88,True,0.8,hist,0.3,0.05,2,100,4
+text,pictre,base,HC vs. MCI+AD,5321,True,0.8,hist,0.3,0.05,4,300,4
+speech,store,,HC vs. MCI+AD,88,True,0.8,hist,0.3,0.05,2,100,4
+text,store,base,HC vs. MCI+AD,4946,True,0.8,hist,0.3,0.05,2,100,4
+speech,pictdesc,,MCI vs. AD,88,True,0.8,hist,0.3,0.05,2,100,4
+text,pictdesc,base,MCI vs. AD,4698,True,0.8,hist,0.3,0.05,2,300,4
+speech,aninam,,MCI vs. AD,88,True,0.8,hist,0.3,0.05,4,100,4
+text,aninam,base,MCI vs. AD,3179,True,0.8,hist,0.3,0.05,2,100,4
+speech,pictre,,MCI vs. AD,88,True,0.8,hist,0.3,0.05,4,300,4
+text,pictre,base,MCI vs. AD,3536,True,0.8,hist,0.3,0.05,2,100,4
+speech,store,,MCI vs. AD,88,True,0.8,hist,0.3,0.05,4,100,4
+text,store,base,MCI vs. AD,2764,True,0.8,hist,0.3,0.05,2,100,4
+speech,pictdesc,,MCI vs. HC+AD,88,True,0.8,hist,0.3,0.05,2,100,4
+text,pictdesc,base,MCI vs. HC+AD,5706,True,0.8,hist,0.3,0.05,2,300,4
+speech,aninam,,MCI vs. HC+AD,88,True,0.8,hist,0.3,0.05,2,300,4
+text,aninam,base,MCI vs. HC+AD,4520,True,0.8,hist,0.3,0.05,4,300,4
+speech,pictre,,MCI vs. HC+AD,88,True,0.8,hist,0.3,0.05,2,100,4
+text,pictre,base,MCI vs. HC+AD,5321,True,0.8,hist,0.3,0.05,2,300,4
+speech,store,,MCI vs. HC+AD,88,True,0.8,hist,0.3,0.05,4,100,4
+text,store,base,MCI vs. HC+AD,4946,True,0.8,hist,0.3,0.05,2,300,4
+speech,pictdesc,,HC vs. AD,88,True,0.8,hist,0.3,0.05,2,100,4
+text,pictdesc,base,HC vs. AD,5104,True,0.8,hist,0.3,0.05,2,100,4
+speech,aninam,,HC vs. AD,88,True,0.8,hist,0.3,0.05,4,100,4
+text,aninam,base,HC vs. AD,3700,True,0.8,hist,0.3,0.05,2,300,4
+speech,pictre,,HC vs. AD,88,True,0.8,hist,0.3,0.05,4,300,4
+text,pictre,base,HC vs. AD,4681,True,0.8,hist,0.3,0.05,2,300,4
+speech,store,,HC vs. AD,88,True,0.8,hist,0.3,0.05,2,100,4
+text,store,base,HC vs. AD,4222,True,0.8,hist,0.3,0.05,4,100,4

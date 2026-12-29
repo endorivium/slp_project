@@ -1,0 +1,6 @@
+fold,text,select,tasks,classes,outer_uar
+0,lem,none,pooled,flat,0.6707
+1,stop,full,pooled,flat,0.4426
+2,stop,granular,per_task,flat,0.6513
+3,stop,granular,pooled,flat,0.6058
+4,stop,none,pooled,flat,0.4941

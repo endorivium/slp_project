@@ -404,3 +404,34 @@ def test_tuning(cfg):
     runner = FoldRunner(cfg, tables, labels, folds.index[folds == 0], n_jobs=2)
     params = runner.fit("speech").params
     assert params["max_depth"] in cfg["xgboost"]["grid"]["max_depth"]
+
+
+def test_several_seeds_have_their_own_folds(cfg, tmp_path):
+    """The loop of the Run cell with two seeds: own folds, own reports, one summary."""
+    tables, labels, _ = make_tables()
+    cfg["results_dir"], cfg["cv"]["folds"], cfg["cv"]["folds_file"] = tmp_path, 4, None
+    summaries, chains, everything = {}, [], []
+    splits = {}
+    for seed in (1, 2):
+        cfg["seed"] = seed
+        folds = training.load_folds(cfg, labels)
+        splits[seed] = folds
+        assert (tmp_path / f"folds_seed{seed}.csv").exists()
+        assert training.load_folds(cfg, labels).equals(folds)   # reused, not drawn again
+        parts = [training.run_fold(f, ["baseline"], cfg, tables, labels, folds, False, 2, True)
+                 for f in sorted(folds.unique())]
+        pred, imp, params, chain = (pd.concat(p) for p in zip(*parts))
+        summaries[seed] = training.write_report(pred, imp, params, CLASSES,
+                                                tmp_path / f"seed_{seed}", seed, chain)
+        chains.append(chain.assign(fold=f"{seed}/" + chain["fold"].astype(str)))
+        everything.append(pred.assign(fold=f"{seed}/" + pred["fold"].astype(str)))
+    assert not splits[1].equals(splits[2])   # another seed, another split
+    for folds in splits.values():            # still stratified: every class in every fold
+        assert (pd.crosstab(folds, labels) > 0).all().all()
+    summary = training.summarize_seeds(summaries)
+    row = summary.set_index(["variant", "system"]).loc[("baseline", "fusion")]
+    assert row["runs"] == 2 and row["uar_min"] <= row["uar_mean"] <= row["uar_max"]
+    assert {"uar_std", "recall_MCI_mean"} <= set(summary.columns)
+    chain, pred = pd.concat(chains), pd.concat(everything)
+    assert training.chain_tables(chain, pred, CLASSES)["text"]["chosen in"].str.endswith("/ 8 folds").all()
+    assert len(training.chain_paths(chain, pred, CLASSES)) == 8
