@@ -2,9 +2,9 @@
 
 | Notebook | Purpose |
 |---|---|
-| `Notebooks/audio_pipeline.ipynb` | segments and eGeMAPSv2 → `~/parlo_results/egemaps_segments.csv` |
-| `Notebooks/1_feature_extraction.ipynb` | reads these segments and the Excel file, matches both by patient → `cache/` |
-| `Notebooks/2_training.ipynb` | all variants, chain of steps (each step builds on the winner of the last, chosen on training participants only), late fusion, SHAP, UAR, confusion matrices, hyperparameters → `results/` |
+| `Notebooks/1_textfeature_extraction.ipynb` | **text features:** transcripts → words, lemmas, stopword variants, POS tags, UD → `cache/text.pkl` |
+| `Notebooks/2_audioft_extraction.ipynb` | **audio features:** segments (participant only, via the `.cha` time marks) and eGeMAPSv2 → `~/parlo_results/egemaps_segments.csv` |
+| `Notebooks/3_training.ipynb` | all variants, chain of steps (each step builds on the winner of the last, chosen on training participants only), late fusion, SHAP, UAR, confusion matrices, hyperparameters → `results/` |
 
 All settings are in `config.yaml`.
 
@@ -34,7 +34,8 @@ same text. A column with the file name (`887_pictdes`) in the Excel file would m
 it is recognised automatically.
 To read `.cha` files from `PARLO_ROOT` instead, set `data.transcripts_excel: null`.
 
-Run notebook 1 again only if `data`, `audio` (except `drop_shortest`), `subject_speaker` or
+Notebook 3 reads `egemaps_segments.csv` and `cache/text.pkl` directly. Run `2_audioft_extraction.ipynb`
+again when the segmentation changes, notebook 1 again when `data`, `subject_speaker` or
 `keep_pauses` changes. The methodological decisions are explained in the notebooks.
 
 Tests (artificial data only): `.venv\Scripts\python -m pytest`
@@ -42,4 +43,4 @@ Tests (artificial data only): `.venv\Scripts\python -m pytest`
 ## Data protection
 
 `cache/`, `results/`, `*.xlsx` and `*.wav` are git-ignored. Notebook outputs are **not**: the SHAP plots
-show words from the transcripts. Clear the outputs of notebook 2 before committing.
+show words from the transcripts. Clear the outputs of notebook 3 before committing.

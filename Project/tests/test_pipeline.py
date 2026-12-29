@@ -9,8 +9,8 @@ import pytest
 from conftest import load_notebook
 
 matplotlib.use("Agg")
-features = load_notebook("1_feature_extraction")
-training = load_notebook("2_training")
+features = load_notebook("1_textfeature_extraction")
+training = load_notebook("3_training")
 clean_transcript, find_files = features.clean_transcript, features.find_files
 TASKS, VARIANTS, FoldRunner = training.TASKS, training.VARIANTS, training.FoldRunner
 
@@ -186,11 +186,19 @@ def test_load_speech(cfg, tmp_path):
                   "start_s": 0., "end_s": 3., "duration_s": [0.6, 9., 5., 5.], "gap_before_s": 1.,
                   "F0": [1., 2., 3., 4.]}).to_csv(tmp_path / "s.csv", index=False)
     cfg["audio"]["segments_csv"] = tmp_path / "s.csv"
-    files = pd.DataFrame({"participant": ["887", "12"], "label": ["HC", "AD"]})
-    speech = features.load_speech(cfg, files)
+    speech = training.load_speech(cfg)
     assert list(speech.columns) == ["participant", "label", "task", "recording", "duration", "F0"]
     assert speech.participant.tolist() == ["887", "887", "12"] and speech.recording.nunique() == 2
-    assert features.removed_by_quantile(speech).loc["pictdesc", "segments"] == 2
+    assert speech.label.tolist() == ["HC", "HC", "AD"]
+    assert training.removed_by_quantile(speech).loc["pictdesc", "segments"] == 2
+    cfg["audio"]["segments_csv"] = tmp_path / "missing.csv"
+    with pytest.raises(SystemExit, match="2_audioft_extraction"):
+        training.load_speech(cfg)
+
+
+def test_same_participant_ids_in_both_notebooks(cfg):
+    for name in ("HC/887_pictdes.wav", "0887_Pict_Recall.cha", "a/b/12_animal.mp3", "5_pataka.wav"):
+        assert training.parse_name(name, cfg) == features.parse_name(name, cfg)
 
 
 def test_chat_in_one_line():
@@ -396,8 +404,3 @@ def test_tuning(cfg):
     runner = FoldRunner(cfg, tables, labels, folds.index[folds == 0], n_jobs=2)
     params = runner.fit("speech").params
     assert params["max_depth"] in cfg["xgboost"]["grid"]["max_depth"]
-
-
-def test_segments():
-    silence = np.zeros(5 * 16000, np.float32)
-    assert features.segment(features.VADChunker(), silence, 16000, 3, 10) == []

@@ -1,4 +1,4 @@
-"""Tests for audio_pipeline.ipynb with artificial audio and transcripts; PARLO is never touched."""
+"""Tests for 2_audioft_extraction.ipynb with artificial audio and transcripts; PARLO is never touched."""
 import json
 import types
 from pathlib import Path
@@ -9,7 +9,7 @@ import soundfile as sf
 
 # only the definitions; the other cells need PARLO_ROOT and process the real data
 CELLS = ("cell-04", "cell-08", "participant-code", "cell-10", "cell-12")
-NOTEBOOK = Path(__file__).resolve().parent.parent / "Notebooks" / "audio_pipeline.ipynb"
+NOTEBOOK = Path(__file__).resolve().parent.parent / "Notebooks" / "2_audioft_extraction.ipynb"
 
 
 @pytest.fixture(scope="module")

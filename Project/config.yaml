@@ -37,11 +37,8 @@ text:
   max_features: 3000   # per n-gram block
 
 audio:
-  # Result of audio_pipeline.ipynb. null = segment again in notebook 1 with the next three settings
+  # Result of 2_audioft_extraction.ipynb (segmentation settings are in its first cells); read by notebook 3
   segments_csv: ~/parlo_results/egemaps_segments.csv
-  sampling_rate: 16000
-  min_segment_s: 3     # VADChunker collects speech until a chunk has this length
-  max_segment_s: 10
   drop_shortest: 0  # Oiza-Zapata: remove the shortest 10 % of the segments
 
 cv:
@@ -52,7 +49,7 @@ cv:
 
 xgboost:
   fixed: {subsample: 0.8, tree_method: hist}
-  # Used if TUNE = False in notebook 2
+  # Used if TUNE = False in notebook 3
   default: {max_depth: 3, n_estimators: 200, learning_rate: 0.1, colsample_bytree: 0.5}
   # Inner grid search (training participants only)
   grid:
